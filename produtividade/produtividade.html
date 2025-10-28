@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style/style.css">
+<title>Simulação de Produtividade e Transporte</title>
+</head>
+<body>
+
+<div class="container">
+    <h1>Simulação de Produtividade</h1>
+
+    <label>População (plantas/ha):</label>
+    <input type="number" id="populacao" placeholder="Ex: 280000">
+
+    <label>Média de Vagens por Planta:</label>
+    <input type="number" id="vagens" placeholder="Ex: 30">
+
+    <label>Média de Grãos por Vagem:</label>
+    <input type="number" id="graos" placeholder="Ex: 2.5">
+
+    <label>PMS (Peso de Mil Sementes em gramas):</label>
+    <input type="number" id="pms" placeholder="Ex: 180">
+
+    <label>Área Total a Ser Colhida (ha):</label>
+    <input type="number" id="area" placeholder="Ex: 250">
+
+    <label>Capacidade do Caminhão (kg):</label>
+    <input type="number" id="caminhao" placeholder="Ex: 45000">
+
+    <button onclick="simular()">Simular Cenários</button>
+</div>
+
+<div id="resultado"></div>
+
+<script>
+function calcularProdutividade(populacao, vagens, graos, pms, perdaPercent) {
+    const gramasPorSaca = 60000;
+    let perda = perdaPercent / 100;
+    return (populacao * vagens * graos * pms * (1 - perda)) / gramasPorSaca;
+}
+
+function simular() {
+    let populacao = Number(document.getElementById("populacao").value);
+    let vagens = Number(document.getElementById("vagens").value);
+    let graos = Number(document.getElementById("graos").value);
+    let pms = Number(document.getElementById("pms").value);
+    let areaTotal = Number(document.getElementById("area").value);
+    let capacidadeCaminhao = Number(document.getElementById("caminhao").value);
+
+    if (!populacao || !vagens || !graos || !pms || !areaTotal || !capacidadeCaminhao) {
+        document.getElementById("resultado").textContent = "⚠️ Preencha todos os campos!";
+        return;
+    }
+
+    const perdas = [10, 15, 20]; // Cenários de perda (%)
+    let textoResultado = "Simulação de Cenários:\n";
+
+    perdas.forEach(perdaPercent => {
+        let resultado = calcularProdutividade(populacao, vagens, graos, pms, perdaPercent);
+        let resultadoAjustado = Math.floor(resultado);
+        let kgPorHectare = resultadoAjustado * 60;
+        let producaoTotalKg = kgPorHectare * areaTotal;
+        let caminhaoNecessarios = Math.ceil(producaoTotalKg / capacidadeCaminhao);
+
+        textoResultado +=
+`Perda: ${perdaPercent}%
+- Produtividade ajustada: ${resultadoAjustado} sc/ha (${kgPorHectare} kg/ha)
+- Produção total: ${producaoTotalKg} kg
+- Caminhões necessários: ${caminhaoNecessarios}\n\n`;
+    });
+
+    document.getElementById("resultado").textContent = textoResultado;
+}
+</script>
+
+</body>
+</html>
