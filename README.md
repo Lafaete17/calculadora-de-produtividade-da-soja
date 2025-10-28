@@ -1,6 +1,8 @@
 Simulador de Produtividade e Transporte
 
 Calculadora web para estimar produtividade agrícola e logística de transporte de grãos de forma rápida.
+
+
 Funcionalidades
 
 Calcula produtividade ajustada considerando perdas (10%, 15%, 20%).
